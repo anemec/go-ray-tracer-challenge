@@ -45,7 +45,6 @@ func (c *Canvas) PixelAt(row, col int) geometry.Tuple {
 }
 
 func (c *Canvas) ToPPM() string {
-	fmt.Println("Converting to PPM")
 	var sb strings.Builder
 	_, err := fmt.Fprintf(&sb, "P3\n%d %d\n255\n", c.Width, c.Height)
 	if err != nil {
@@ -73,7 +72,6 @@ func (c *Canvas) ToPPM() string {
 }
 
 func (c *Canvas) SaveImage(path string) error {
-	fmt.Println("Saving image...")
 	file, err := os.Create(path)
 	if err != nil {
 		return err

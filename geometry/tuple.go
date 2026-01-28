@@ -72,11 +72,15 @@ func (t Tuple) Magnitude() float64 {
 }
 
 func (t Tuple) Normalize() Tuple {
+	magnitude := t.Magnitude()
+	if equal(magnitude, 0.0) {
+		panic("normalize zero-length tuple")
+	}
 	return Tuple{
-		t.X / t.Magnitude(),
-		t.Y / t.Magnitude(),
-		t.Z / t.Magnitude(),
-		t.W / t.Magnitude(),
+		t.X / magnitude,
+		t.Y / magnitude,
+		t.Z / magnitude,
+		t.W / magnitude,
 	}
 }
 
